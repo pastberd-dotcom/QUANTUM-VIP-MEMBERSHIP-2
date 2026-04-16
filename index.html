@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUANTUM VIP MEMBERSHIP | @Pastberd</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8860B; --gold-light: #D4A830; --gold-pale: #F5EDD0; --gold-border: #C9A227;
+    --wine: #6B0F1A; --wine-deep: #4A0A12; --wine-mid: #8B1A2A; --wine-light: #E8D5D8;
+    --cream: #FDFAF4; --white: #FFFFFF; --text-dark: #1A1008; --text-mid: #4A3A28;
+    --text-muted: #7A6A58; --border-light: #E8DFC8; --shadow-gold: 0 2px 24px rgba(184,134,11,0.12);
+  }
+  body { font-family:'Jost',sans-serif; background:var(--cream); min-height:100vh;
+    background-image: radial-gradient(ellipse at 20% 20%,rgba(184,134,11,0.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(107,15,26,0.05) 0%,transparent 50%); }
+  .page-wrapper { max-width:760px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+  .form-header { text-align:center; padding:2.5rem 2rem 2rem; }
+  .header-ornament { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:1.25rem; }
+  .ornament-line { height:1px; width:60px; background:linear-gradient(90deg,transparent,var(--gold)); }
+  .ornament-line.right { background:linear-gradient(90deg,var(--gold),transparent); }
+  .ornament-diamond { width:8px; height:8px; background:var(--gold); transform:rotate(45deg); }
+  .brand-tag { font-size:11px; font-weight:500; letter-spacing:0.35em; color:var(--gold); text-transform:uppercase; margin-bottom:0.75rem; }
+  .form-title { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,5vw,44px); font-weight:700; color:var(--wine-deep); line-height:1.1; letter-spacing:0.02em; margin-bottom:0.4rem; }
+  .form-title span { color:var(--gold); }
+  .form-subtitle { font-size:13px; font-weight:400; letter-spacing:0.2em; color:var(--text-muted); text-transform:uppercase; }
+  .form-card { background:var(--white); border:1px solid var(--border-light); border-top:3px solid var(--gold-border); border-radius:4px; padding:2.5rem 2.5rem 2rem; box-shadow:var(--shadow-gold),0 1px 4px rgba(0,0,0,0.04); }
+  @media(max-width:560px){ .form-card{padding:1.5rem 1.25rem 1.5rem;} }
+  .section-label { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--wine); border-bottom:1px solid var(--border-light); padding-bottom:8px; margin:2rem 0 1.25rem; display:flex; align-items:center; gap:10px; }
+  .section-label::before { content:''; display:inline-block; width:4px; height:14px; background:var(--gold); border-radius:2px; }
+  .section-label:first-child { margin-top:0; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.25rem; }
+  .field-full { grid-column:1 / -1; }
+  @media(max-width:560px){ .form-grid{grid-template-columns:1fr;} .field-full{grid-column:1;} }
+  .field-group { display:flex; flex-direction:column; gap:6px; }
+  label { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); }
+  label .req { color:var(--wine); margin-left:3px; }
+  label .opt { color:var(--text-muted); font-weight:400; letter-spacing:0.06em; text-transform:none; font-size:10px; margin-left:4px; }
+  input[type="text"],input[type="email"],input[type="number"],input[type="tel"],select { width:100%; height:44px; padding:0 14px; font-family:'Jost',sans-serif; font-size:14px; font-weight:400; color:var(--text-dark); background:var(--cream); border:1px solid var(--border-light); border-radius:3px; outline:none; transition:border-color .2s,background .2s,box-shadow .2s; -webkit-appearance:none; }
+  input::placeholder { color:#B8AA98; font-size:13px; }
+  input:focus,select:focus { border-color:var(--gold-border); background:var(--white); box-shadow:0 0 0 3px rgba(184,134,11,0.1); }
+  select { cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B8860B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+  .phone-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .phone-row select { width:170px; flex-shrink:0; font-size:13px; }
+  .phone-num { flex:1; min-width:120px; }
+  #customCodeWrap { display:none; }
+  .custom-code { width:90px !important; flex-shrink:0; font-size:13px !important; }
+  .radio-group { display:flex; gap:12px; padding-top:4px; flex-wrap:wrap; }
+  .radio-option { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; color:var(--text-dark); font-weight:400; }
+  .radio-option input[type="radio"] { width:18px; height:18px; accent-color:var(--wine); cursor:pointer; flex-shrink:0; }
+  .na-field { display:flex; align-items:center; height:44px; padding:0 14px; font-family:'Jost',sans-serif; font-size:13px; color:var(--text-muted); background:#F5F5F3; border:1px dashed var(--border-light); border-radius:3px; font-style:italic; }
+  .currency-row { display:flex; gap:8px; align-items:stretch; }
+  .currency-toggle { display:flex; border:1px solid var(--border-light); border-radius:3px; overflow:hidden; flex-shrink:0; }
+  .currency-toggle button { padding:0 16px; height:44px; border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.08em; background:var(--cream); color:var(--text-muted); transition:background .18s,color .18s; }
+  .currency-toggle button.active { background:var(--wine); color:var(--gold-pale); }
+  .currency-toggle button:first-child { border-right:1px solid var(--border-light); }
+  .currency-amount-wrap { position:relative; flex:1; }
+  .currency-amount-wrap .prefix { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--gold); font-weight:600; pointer-events:none; }
+  .currency-amount-wrap input { padding-left:30px; }
+  .currency-hint { margin-top:5px; font-size:11px; color:var(--text-muted); }
+  .file-upload-zone { border:1.5px dashed var(--gold-border); border-radius:3px; background:var(--gold-pale); padding:18px 16px; text-align:center; cursor:pointer; transition:background .2s,border-color .2s; position:relative; }
+  .file-upload-zone:hover { background:#EFE3B8; border-color:var(--gold); }
+  .file-upload-zone .upload-icon { font-size:22px; margin-bottom:6px; }
+  .file-upload-zone p { font-size:12px; color:var(--text-mid); line-height:1.5; }
+  .file-name { font-size:12px; font-weight:600; color:var(--wine); margin-top:6px; word-break:break-all; }
+  .file-upload-zone.has-file { border-color:#2E7D32; background:#E8F5E9; }
+  .file-upload-zone.has-file p { color:#1B5E20; }
+  .connection-banner { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:3px; margin-bottom:1.5rem; font-size:12px; font-weight:500; }
+  .connection-banner.not-configured { background:#FFF8E1; border:1px solid #F9A825; color:#6D4C00; }
+  .connection-banner.connected { background:#E8F5E9; border:1px solid #2E7D32; color:#1B5E20; }
+  .connection-banner .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .connection-banner.not-configured .dot { background:#F9A825; }
+  .connection-banner.connected .dot { background:#2E7D32; }
+  .field-error input,.field-error select { border-color:#C0392B; box-shadow:0 0 0 2px rgba(192,57,43,0.12); }
+  .error-msg { font-size:11px; color:#C0392B; margin-top:2px; display:none; }
+  .field-error .error-msg { display:block; }
+  .privacy-note { display:flex; align-items:flex-start; gap:10px; background:var(--wine-light); border-left:3px solid var(--wine); padding:12px 14px; border-radius:0 3px 3px 0; margin-bottom:1.5rem; }
+  .privacy-note p { font-size:12px; color:var(--wine-deep); line-height:1.6; }
+  .form-footer { margin-top:2rem; }
+  .btn-submit { width:100%; height:52px; background:linear-gradient(135deg,var(--wine-deep) 0%,var(--wine) 60%,var(--wine-mid) 100%); color:var(--gold-pale); border:none; border-radius:3px; font-family:'Jost',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; position:relative; overflow:hidden; transition:opacity .2s,transform .1s; }
+  .btn-submit::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(212,168,48,0.15),transparent); }
+  .btn-submit:hover { opacity:0.92; }
+  .btn-submit:active { transform:scale(0.995); }
+  .btn-submit:disabled { opacity:0.6; cursor:not-allowed; }
+  .btn-submit .btn-inner { display:flex; align-items:center; justify-content:center; gap:10px; position:relative; z-index:1; }
+  .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(245,237,208,0.3); border-top-color:var(--gold-pale); border-radius:50%; animation:spin .7s linear infinite; }
+  @keyframes spin { to{transform:rotate(360deg);} }
+  .confirmation-panel { display:none; text-align:center; padding:3rem 2rem; }
+  .confirmation-panel.visible { display:block; }
+  .form-content.hidden { display:none; }
+  .check-circle { width:64px; height:64px; border-radius:50%; background:var(--gold-pale); border:2px solid var(--gold-border); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; font-size:26px; }
+  .confirmation-panel h2 { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--wine-deep); font-weight:600; margin-bottom:0.75rem; }
+  .confirmation-panel p { font-size:14px; color:var(--text-muted); margin-bottom:1.75rem; line-height:1.7; }
+  .confirm-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-outline { display:inline-flex; align-items:center; gap:8px; padding:12px 28px; border-radius:3px; font-family:'Jost',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer; transition:background .2s,color .2s; }
+  .btn-outline.gold { border:1.5px solid var(--gold-border); color:var(--gold); background:transparent; }
+  .btn-outline.gold:hover { background:var(--gold-pale); }
+  .btn-outline.wine { border:1.5px solid var(--wine); color:var(--wine); background:transparent; }
+  .btn-outline.wine:hover { background:var(--wine-light); }
+  .setup-overlay { position:fixed; inset:0; background:rgba(74,10,18,0.85); display:flex; align-items:center; justify-content:center; z-index:100; padding:1.5rem; }
+  .setup-card { background:var(--white); border-top:3px solid var(--gold-border); border-radius:4px; padding:2.5rem; max-width:520px; width:100%; }
+  .setup-card h3 { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--wine-deep); margin-bottom:1rem; font-weight:600; }
+  .setup-card p { font-size:13px; color:var(--text-mid); line-height:1.8; margin-bottom:0.75rem; }
+  .setup-step { display:flex; gap:10px; margin-bottom:0.6rem; align-items:flex-start; }
+  .snum { width:22px; height:22px; border-radius:50%; background:var(--wine); color:var(--gold-pale); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .stext { font-size:13px; color:var(--text-mid); line-height:1.6; }
+  .stext code { background:var(--gold-pale); border:1px solid var(--gold-border); padding:1px 6px; border-radius:3px; font-size:11px; color:var(--wine-deep); font-family:monospace; }
+  .setup-input-row { display:flex; gap:8px; margin-top:1.25rem; }
+  .setup-input-row input { flex:1; height:40px; padding:0 12px; border:1px solid var(--border-light); border-radius:3px; font-family:'Jost',sans-serif; font-size:13px; color:var(--text-dark); background:var(--cream); outline:none; }
+  .setup-input-row input:focus { border-color:var(--gold-border); box-shadow:0 0 0 3px rgba(184,134,11,0.1); }
+  .btn-save-url { padding:0 20px; height:40px; background:var(--wine); color:var(--gold-pale); border:none; border-radius:3px; font-family:'Jost',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
+  .dismiss-link { display:block; text-align:center; margin-top:1rem; font-size:11px; color:var(--text-muted); cursor:pointer; text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-card">
+    <h3>⚙️ Configurar conexión a Google Sheets</h3>
+    <p>Sigue estos pasos para conectar el formulario con tu hoja de cálculo:</p>
+    <div class="setup-step"><div class="snum">1</div><div class="stext">Ve a <strong>sheets.google.com</strong> y crea una hoja llamada <code>VIP Membership</code>.</div></div>
+    <div class="setup-step"><div class="snum">2</div><div class="stext"><strong>Extensiones → Apps Script</strong>. Pega el código de <code>apps_script_backend.gs</code>. Guarda.</div></div>
+    <div class="setup-step"><div class="snum">3</div><div class="stext"><strong>Implementar → Nueva implementación</strong>. Tipo: App web. Acceso: Cualquier usuario. Autoriza.</div></div>
+    <div class="setup-step"><div class="snum">4</div><div class="stext">Pega la <strong>URL de implementación</strong> aquí:</div></div>
+    <div class="setup-input-row">
+      <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/…/exec">
+      <button class="btn-save-url" onclick="saveScriptUrl()">Guardar</button>
+    </div>
+    <span class="dismiss-link" onclick="dismissSetup()">Omitir por ahora (datos solo locales)</span>
+  </div>
+</div>
+
+<div class="page-wrapper">
+  <div class="form-header">
+    <div class="header-ornament">
+      <div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line right"></div>
+    </div>
+    <p class="brand-tag">Registro Oficial</p>
+    <h1 class="form-title">QUANTUM VIP <span>MEMBERSHIP</span></h1>
+    <p class="form-subtitle">@Pastberd · Acceso Exclusivo</p>
+  </div>
+
+  <div class="form-card" id="formCard">
+    <div class="confirmation-panel" id="confirmationPanel">
+      <div class="check-circle">✓</div>
+      <h2>Registro Confirmado</h2>
+      <p>Tu información ha sido registrada exitosamente.<br>Descarga tu comprobante en PDF como respaldo.</p>
+      <div class="confirm-actions">
+        <button class="btn-outline wine" onclick="downloadPDF()">⬇ Descargar PDF</button>
+        <button class="btn-outline gold" onclick="resetForm()">Registrar otro miembro</button>
+      </div>
+    </div>
+
+    <form class="form-content" id="mainForm" novalidate>
+      <div class="connection-banner not-configured" id="connectionBanner">
+        <div class="dot"></div>
+        <span id="bannerText">Sin conexión a Google Sheets — configura el script para guardar en la nube</span>
+      </div>
+
+      <p class="section-label">Datos Personales</p>
+      <div class="form-grid">
+        <div class="field-group field-full" id="fg-nombre">
+          <label for="nombre">Nombre completo <span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Ingresa tu nombre completo" autocomplete="name">
+          <span class="error-msg">Este campo es obligatorio</span>
+        </div>
+        <div class="field-group" id="fg-cedula">
+          <label for="cedula">Número de cédula <span class="req">*</span></label>
+          <input type="number" id="cedula" placeholder="Ej. 12345678">
+          <span class="error-msg">Ingresa un número válido</span>
+        </div>
+        <div class="field-group">
+          <label for="pasaporte">Pasaporte <span class="opt">(opcional)</span></label>
+          <input type="text" id="pasaporte" placeholder="Ej. AB1234567">
+        </div>
+        <div class="field-group field-full" id="fg-email">
+          <label for="email">Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="correo@ejemplo.com" autocomplete="email">
+          <span class="error-msg">Ingresa un correo válido</span>
+        </div>
+        <div class="field-group field-full" id="fg-celular">
+          <label>Número de celular <span class="req">*</span></label>
+          <div class="phone-row">
+            <select id="codigoPais" onchange="handleCodigoPais()">
+              <option value="+57">🇨🇴 +57 Colombia</option>
+              <option value="+1">🇺🇸 +1 EE.UU / Canadá</option>
+              <option value="+52">🇲🇽 +52 México</option>
+              <option value="+54">🇦🇷 +54 Argentina</option>
+              <option value="+56">🇨🇱 +56 Chile</option>
+              <option value="+51">🇵🇪 +51 Perú</option>
+              <option value="+58">🇻🇪 +58 Venezuela</option>
+              <option value="+593">🇪🇨 +593 Ecuador</option>
+              <option value="+507">🇵🇦 +507 Panamá</option>
+              <option value="+34">🇪🇸 +34 España</option>
+              <option value="+55">🇧🇷 +55 Brasil</option>
+              <option value="+44">🇬🇧 +44 Reino Unido</option>
+              <option value="+49">🇩🇪 +49 Alemania</option>
+              <option value="+33">🇫🇷 +33 Francia</option>
+              <option value="+591">🇧🇴 +591 Bolivia</option>
+              <option value="+598">🇺🇾 +598 Uruguay</option>
+              <option value="+503">🇸🇻 +503 El Salvador</option>
+              <option value="+502">🇬🇹 +502 Guatemala</option>
+              <option value="+1809">🇩🇴 +1809 Rep. Dominicana</option>
+              <option value="+53">🇨🇺 +53 Cuba</option>
+              <option value="+other">✏️ Otro país (escribir código)...</option>
+            </select>
+            <div id="customCodeWrap">
+              <input type="text" class="custom-code" id="customCode" placeholder="+000" maxlength="6">
+            </div>
+            <input type="tel" id="celular" class="phone-num" placeholder="Número sin código de país">
+          </div>
+          <span class="error-msg">Ingresa un número válido</span>
+        </div>
+      </div>
+
+      <p class="section-label">Detalles de Membresía</p>
+      <div class="form-grid">
+        <div class="field-group field-full">
+          <label>Cortesía <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="cortesia" value="Si" onchange="handleCortesia()"> Sí — es cortesía</label>
+            <label class="radio-option"><input type="radio" name="cortesia" value="No" onchange="handleCortesia()" checked> No — realizó pago</label>
+          </div>
+        </div>
+
+        <div class="field-group field-full" id="fg-aporte">
+          <label id="aporte-label">Valor del aporte <span class="req">*</span></label>
+          <div id="aporte-input-wrap">
+            <div class="currency-row">
+              <div class="currency-toggle">
+                <button type="button" id="btnUSD" class="active" onclick="setCurrency('USD')">USD $</button>
+                <button type="button" id="btnCOP" onclick="setCurrency('COP')">COP $</button>
+              </div>
+              <div class="currency-amount-wrap">
+                <span class="prefix">$</span>
+                <input type="number" id="aporteMonto" placeholder="0.00" min="0" step="0.01">
+              </div>
+            </div>
+            <p class="currency-hint" id="currencyHint">Moneda: <strong>USD — Dólares estadounidenses</strong></p>
+          </div>
+          <div class="na-field" id="aporte-na" style="display:none;">N/A — Cortesía, no aplica aporte</div>
+          <span class="error-msg" id="aporte-error">Ingresa un valor válido mayor a cero</span>
+        </div>
+
+        <div class="field-group" id="fg-cantidad">
+          <label for="cantidadMembresias">¿Cuántas membresías? <span class="req">*</span></label>
+          <div id="cantidad-input-wrap">
+            <select id="cantidadMembresias" onchange="handleCantidad()">
+              <option value="">— Seleccionar —</option>
+              <option value="1">1 membresía</option>
+              <option value="2">2 membresías</option>
+              <option value="3">3 membresías</option>
+              <option value="4">4 membresías</option>
+              <option value="5">5 membresías</option>
+              <option value="otro">Otra cantidad...</option>
+            </select>
+          </div>
+          <div class="na-field" id="cantidad-na" style="display:none;">N/A — Cortesía</div>
+          <span class="error-msg" id="cantidad-error">Selecciona una opción</span>
+        </div>
+
+        <div class="field-group" id="fg-cantidad-otro" style="display:none;">
+          <label for="cantidadOtro">Cantidad exacta</label>
+          <input type="number" id="cantidadOtro" placeholder="Ej. 6" min="1">
+        </div>
+
+        <div class="field-group field-full" id="fg-recibo">
+          <label>Comprobante de pago <span class="req" id="recibo-req">*</span></label>
+          <div class="file-upload-zone" id="fileZone" onclick="document.getElementById('reciboFile').click()">
+            <input type="file" id="reciboFile" accept="image/*,.pdf" onchange="handleFileUpload(event)" style="display:none;">
+            <div class="upload-icon">📎</div>
+            <p>Haz clic aquí para adjuntar tu recibo o comprobante<br><span style="font-size:11px;color:var(--text-muted);">Formatos: JPG, PNG o PDF · máx. 5 MB</span></p>
+            <div class="file-name" id="fileName"></div>
+          </div>
+          <div class="na-field" id="recibo-na" style="display:none;">N/A — Cortesía, no aplica comprobante</div>
+          <span class="error-msg" id="recibo-error">Adjunta el comprobante de pago</span>
+        </div>
+      </div>
+
+      <!-- PERSONERÍA JURÍDICA -->
+      <p class="section-label">Personería Jurídica</p>
+      <div class="form-grid">
+        <div class="field-group field-full">
+          <label>¿Tiene personería jurídica? <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="personeria" value="Si" onchange="handlePersoneria()"> Sí</label>
+            <label class="radio-option"><input type="radio" name="personeria" value="No" onchange="handlePersoneria()" checked> No</label>
+          </div>
+        </div>
+        <div id="personeria-fields" style="display:none;grid-column:1/-1;">
+          <div class="form-grid">
+            <div class="field-group field-full">
+              <label for="numPersoneria">Número de personería jurídica <span class="req">*</span></label>
+              <input type="text" id="numPersoneria" placeholder="Ej. 00123456">
+              <span class="error-msg" id="numPersoneria-error">Ingresa el número de personería</span>
+            </div>
+            <div class="field-group">
+              <label for="diaPersoneria">Día <span class="req">*</span></label>
+              <select id="diaPersoneria"><option value="">— Día —</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+            </div>
+            <div class="field-group">
+              <label for="mesPersoneria">Mes <span class="req">*</span></label>
+              <select id="mesPersoneria">
+                <option value="">— Mes —</option>
+                <option value="01">Enero</option><option value="02">Febrero</option>
+                <option value="03">Marzo</option><option value="04">Abril</option>
+                <option value="05">Mayo</option><option value="06">Junio</option>
+                <option value="07">Julio</option><option value="08">Agosto</option>
+                <option value="09">Septiembre</option><option value="10">Octubre</option>
+                <option value="11">Noviembre</option><option value="12">Diciembre</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="anioPersoneria">Año <span class="req">*</span></label>
+              <select id="anioPersoneria"><option value="">— Año —</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option><option value="1999">1999</option><option value="1998">1998</option><option value="1997">1997</option><option value="1996">1996</option><option value="1995">1995</option><option value="1994">1994</option><option value="1993">1993</option><option value="1992">1992</option><option value="1991">1991</option><option value="1990">1990</option><option value="1989">1989</option><option value="1988">1988</option><option value="1987">1987</option><option value="1986">1986</option><option value="1985">1985</option><option value="1984">1984</option><option value="1983">1983</option><option value="1982">1982</option><option value="1981">1981</option><option value="1980">1980</option><option value="1979">1979</option><option value="1978">1978</option><option value="1977">1977</option><option value="1976">1976</option></select>
+            </div>
+            <span class="error-msg field-full" id="fecha-personeria-error" style="display:none;margin-top:-8px;">Selecciona la fecha completa (día, mes y año)</span>
+          </div>
+        </div>
+        <div class="na-field field-full" id="personeria-na">N/A — No tiene personería jurídica</div>
+      </div>
+
+      <div class="form-footer">
+        <div class="privacy-note">
+          <span style="font-size:14px;flex-shrink:0;color:var(--wine);">🔒</span>
+          <p>Tus datos están protegidos y serán usados únicamente para este propósito.</p>
+        </div>
+        <button type="button" class="btn-submit" id="btnSubmit" onclick="submitForm()">
+          <span class="btn-inner" id="btnInner">
+            <span>✦</span><span>Confirmar Registro VIP</span><span>✦</span>
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const HARDCODED_SCRIPT_URL = '';
+const SCRIPT_URL_KEY = 'qvip_script_url';
+const STORAGE_KEY = 'quantum_vip_registros';
+let selectedCurrency = 'USD';
+let lastPayload = null;
+
+function getScriptUrl(){ return HARDCODED_SCRIPT_URL || localStorage.getItem(SCRIPT_URL_KEY) || ''; }
+
+function saveScriptUrl(){
+  const val = document.getElementById('scriptUrlInput').value.trim();
+  if(!val.startsWith('https://script.google.com')){ alert('La URL debe comenzar con https://script.google.com'); return; }
+  localStorage.setItem(SCRIPT_URL_KEY, val); dismissSetup(); updateConnectionBanner();
+}
+function dismissSetup(){ document.getElementById('setupOverlay').style.display='none'; }
+function updateConnectionBanner(){
+  const b=document.getElementById('connectionBanner'), t=document.getElementById('bannerText');
+  if(getScriptUrl()){ b.className='connection-banner connected'; t.textContent='✓ Conectado a Google Sheets — los datos se guardan en la nube'; }
+  else { b.className='connection-banner not-configured'; t.textContent='Sin conexión a Google Sheets — configura el script para guardar en la nube'; }
+}
+
+function handleCodigoPais(){
+  const sel=document.getElementById('codigoPais'), wrap=document.getElementById('customCodeWrap');
+  wrap.style.display = sel.value==='+other' ? 'block' : 'none';
+  if(sel.value!=='+other') document.getElementById('customCode').value='';
+}
+function getPhoneCode(){
+  const sel=document.getElementById('codigoPais');
+  if(sel.value==='+other'){ const c=document.getElementById('customCode').value.trim(); return c.startsWith('+')?c:(c?'+'+c:''); }
+  return sel.value;
+}
+
+function setCurrency(cur){
+  selectedCurrency=cur;
+  document.getElementById('btnUSD').classList.toggle('active',cur==='USD');
+  document.getElementById('btnCOP').classList.toggle('active',cur==='COP');
+  document.getElementById('currencyHint').innerHTML = cur==='USD'
+    ? 'Moneda: <strong>USD — Dólares estadounidenses</strong>'
+    : 'Moneda: <strong>COP — Pesos colombianos</strong>';
+}
+
+function handleCortesia(){
+  const es = document.querySelector('input[name="cortesia"]:checked')?.value==='Si';
+  document.getElementById('aporte-input-wrap').style.display = es?'none':'';
+  document.getElementById('aporte-na').style.display = es?'':'none';
+  document.getElementById('cantidad-input-wrap').style.display = es?'none':'';
+  document.getElementById('cantidad-na').style.display = es?'':'none';
+  document.getElementById('fileZone').style.display = es?'none':'';
+  document.getElementById('recibo-na').style.display = es?'':'none';
+  document.getElementById('recibo-req').style.display = es?'none':'';
+  document.getElementById('aporte-label').innerHTML = es
+    ? 'Valor del aporte'
+    : 'Valor del aporte <span class="req">*</span>';
+}
+
+function handlePersoneria(){
+  const tieneP = document.querySelector('input[name="personeria"]:checked')?.value==='Si';
+  document.getElementById('personeria-fields').style.display = tieneP ? 'block' : 'none';
+  document.getElementById('personeria-na').style.display = tieneP ? 'none' : '';
+}
+
+function handleCantidad(){
+  const v=document.getElementById('cantidadMembresias').value;
+  document.getElementById('fg-cantidad-otro').style.display = v==='otro'?'':'none';
+}
+
+function handleFileUpload(e){
+  const file=e.target.files[0], zone=document.getElementById('fileZone'), name=document.getElementById('fileName');
+  if(file){
+    if(file.size>5*1024*1024){ alert('El archivo supera los 5 MB.'); e.target.value=''; return; }
+    zone.classList.add('has-file'); name.textContent='✓ '+file.name;
+    document.getElementById('fg-recibo').classList.remove('field-error');
+    document.getElementById('recibo-error').style.display='none';
+  } else { zone.classList.remove('has-file'); name.textContent=''; }
+}
+
+function validate(){
+  let ok=true;
+  [['nombre',v=>v.trim().length>1],['cedula',v=>/^\d{4,12}$/.test(v.trim())],
+   ['email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],['celular',v=>v.trim().length>=7]
+  ].forEach(([id,chk])=>{
+    const el=document.getElementById(id), fg=document.getElementById('fg-'+id);
+    if(!chk(el?.value||'')){ fg?.classList.add('field-error'); ok=false; }
+    else { fg?.classList.remove('field-error'); }
+  });
+  const es=document.querySelector('input[name="cortesia"]:checked')?.value==='Si';
+  if(!es){
+    const m=document.getElementById('aporteMonto').value;
+    if(!m||parseFloat(m)<=0){
+      document.getElementById('fg-aporte')?.classList.add('field-error');
+      document.getElementById('aporte-error').style.display='block'; ok=false;
+    } else { document.getElementById('fg-aporte')?.classList.remove('field-error'); document.getElementById('aporte-error').style.display='none'; }
+    const c=document.getElementById('cantidadMembresias').value;
+    if(!c){
+      document.getElementById('fg-cantidad')?.classList.add('field-error');
+      document.getElementById('cantidad-error').style.display='block'; ok=false;
+    } else { document.getElementById('fg-cantidad')?.classList.remove('field-error'); document.getElementById('cantidad-error').style.display='none'; }
+    const f=document.getElementById('reciboFile').files[0];
+    if(!f){
+      document.getElementById('fg-recibo')?.classList.add('field-error');
+      document.getElementById('recibo-error').style.display='block'; ok=false;
+    } else { document.getElementById('fg-recibo')?.classList.remove('field-error'); document.getElementById('recibo-error').style.display='none'; }
+  // Personería jurídica
+  const tieneP = document.querySelector('input[name="personeria"]:checked')?.value==='Si';
+  if(tieneP){
+    const num=document.getElementById('numPersoneria').value.trim();
+    const dia=document.getElementById('diaPersoneria').value;
+    const mes=document.getElementById('mesPersoneria').value;
+    const anio=document.getElementById('anioPersoneria').value;
+    if(!num){ document.getElementById('numPersoneria').style.border='1px solid #C0392B'; document.getElementById('numPersoneria-error').style.display='block'; ok=false; }
+    else { document.getElementById('numPersoneria').style.border=''; document.getElementById('numPersoneria-error').style.display='none'; }
+    if(!dia||!mes||!anio){ document.getElementById('fecha-personeria-error').style.display='block'; ok=false; }
+    else { document.getElementById('fecha-personeria-error').style.display='none'; }
+  }
+  return ok;
+}
+
+function buildPayload(){
+  const es=document.querySelector('input[name="cortesia"]:checked')?.value==='Si';
+  const cv=document.getElementById('cantidadMembresias')?.value;
+  const ce=document.getElementById('cantidadOtro')?.value;
+  const m=document.getElementById('aporteMonto').value;
+  const f=document.getElementById('reciboFile').files[0];
+  return {
+    fecha: new Date().toLocaleString('es-CO',{timeZone:'America/Bogota'}),
+    nombre: document.getElementById('nombre').value.trim(),
+    cedula: document.getElementById('cedula').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    celular: (getPhoneCode()+' '+document.getElementById('celular').value).trim(),
+    pasaporte: document.getElementById('pasaporte').value.trim()||'N/A',
+    cortesia: es?'Sí':'No',
+    moneda: es?'N/A':selectedCurrency,
+    aporte: es?'N/A (Cortesía)':(m?selectedCurrency+' '+parseFloat(m).toLocaleString('es-CO'):'N/A'),
+    cantidadMembresias: es?'N/A':(cv==='otro'?(ce||'N/A'):cv),
+    recibo: es?'N/A':(f?f.name:'N/A'),
+    personeria: (()=>{ const tp=document.querySelector('input[name="personeria"]:checked')?.value==='Si'; if(!tp) return 'No'; const n=document.getElementById('numPersoneria').value.trim(); const d=document.getElementById('diaPersoneria').value; const m=document.getElementById('mesPersoneria').value; const a=document.getElementById('anioPersoneria').value; return 'Sí — N°'+n+' | Fecha: '+d+'/'+m+'/'+a; })()
+  };
+}
+
+async function submitForm(){
+  if(!validate()) return;
+  const btn=document.getElementById('btnSubmit'), inner=document.getElementById('btnInner');
+  btn.disabled=true; inner.innerHTML='<span class="spinner"></span><span>Enviando…</span>';
+  const payload=buildPayload(); lastPayload=payload;
+  saveLocal(payload);
+  const url=getScriptUrl();
+  if(url){ try{ await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}); }catch(e){console.warn(e);} }
+  btn.disabled=false; inner.innerHTML='<span>✦</span><span>Confirmar Registro VIP</span><span>✦</span>';
+  document.getElementById('mainForm').classList.add('hidden');
+  document.getElementById('confirmationPanel').classList.add('visible');
+}
+
+function downloadPDF(){
+  if(!lastPayload) return;
+  const p = lastPayload;
+
+  // Build the printable HTML content
+  const bodyHTML =
+    '<div style="font-family:Georgia,serif;max-width:680px;margin:0 auto;padding:40px 48px;color:#1A1008;">' +
+    '<div style="text-align:center;border-bottom:2px solid #C9A227;padding-bottom:20px;margin-bottom:28px;">' +
+    '<p style="font-size:10px;letter-spacing:.3em;color:#B8860B;text-transform:uppercase;margin-bottom:8px;">Registro Oficial &middot; @Pastberd</p>' +
+    '<h1 style="font-size:32px;font-weight:700;color:#4A0A12;margin:0;">QUANTUM VIP <span style="color:#B8860B;">MEMBERSHIP</span></h1>' +
+    '<p style="font-size:11px;letter-spacing:.18em;color:#7A6A58;text-transform:uppercase;margin-top:6px;">Comprobante de Registro</p>' +
+    '</div>' +
+    _sec('Datos Personales') +
+    '<table style="width:100%;border-collapse:collapse;">' +
+    _row('Fecha de registro', p.fecha) +
+    _row('Nombre completo', p.nombre) +
+    _row('C\u00e9dula', p.cedula) +
+    _row('Correo electr\u00f3nico', p.email) +
+    _row('Celular', p.celular) +
+    _row('Pasaporte', p.pasaporte) +
+    '</table>' +
+    _sec('Detalles de Members\u00eda') +
+    '<table style="width:100%;border-collapse:collapse;">' +
+    _row('Cortes\u00eda', '<span style="display:inline-block;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;' + (p.cortesia==='S\u00ed' ? 'background:#FFF8E1;color:#6D4C00;border:1px solid #F9A825;">' + 'S\u00ed \u2014 Cortes\u00eda' : 'background:#E8F5E9;color:#1B5E20;border:1px solid #2E7D32;">' + 'No \u2014 Con pago') + '</span>') +
+    _row('Valor aportado', p.aporte) +
+    _row('Moneda', p.moneda) +
+    _row('Members\u00edas adquiridas', p.cantidadMembresias) +
+    _row('Comprobante adjunto', p.recibo) + _row('Personería jurídica', p.personeria) +
+    '</table>' +
+    '<div style="text-align:center;margin-top:24px;">' +
+    '<div style="width:52px;height:52px;border-radius:50%;border:2px solid #C9A227;display:inline-flex;align-items:center;justify-content:center;font-size:20px;color:#B8860B;">&#10022;</div>' +
+    '</div>' +
+    '<div style="margin-top:28px;padding-top:14px;border-top:1px solid #E8DFC8;text-align:center;font-size:10px;color:#B8AA98;letter-spacing:.1em;">' +
+    '<p>QUANTUM VIP MEMBERSHIP &middot; @Pastberd &middot; Generado el ' + p.fecha + '</p>' +
+    '<p style="margin-top:4px;">Tus datos est\u00e1n protegidos y ser\u00e1n usados \u00fanicamente para este prop\u00f3sito.</p>' +
+    '</div></div>';
+
+  function _sec(t){ return '<p style="font-family:Georgia,serif;font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#6B0F1A;border-bottom:1px solid #E8DFC8;padding-bottom:5px;margin:24px 0 12px;">' + t + '</p>'; }
+  function _row(k,v){ return '<tr style="border-bottom:1px solid #F0E8D4;"><td style="padding:9px 4px;font-size:11px;color:#7A6A58;letter-spacing:.08em;text-transform:uppercase;font-weight:500;width:42%;vertical-align:top;padding-top:11px;">' + k + '</td><td style="padding:9px 4px;font-size:13px;color:#1A1008;font-weight:500;vertical-align:top;">' + v + '</td></tr>'; }
+
+  // Create a hidden iframe and print from it — no popup needed
+  const existing = document.getElementById('__pdfFrame');
+  if(existing) existing.remove();
+
+  const iframe = document.createElement('iframe');
+  iframe.id = '__pdfFrame';
+  iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:210mm;height:297mm;border:none;';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentDocument || iframe.contentWindow.document;
+  doc.open();
+  doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>QUANTUM VIP \u2014 ' + p.nombre + '</title>' +
+    '<style>*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;}' +
+    '@media print{@page{margin:1.2cm;size:A4;}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}' +
+    '</style></head><body>' + bodyHTML + '</body></html>');
+  doc.close();
+
+  // Wait for fonts/layout then print
+  iframe.onload = function(){
+    setTimeout(function(){
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch(e) {
+        // Fallback: open in new tab if iframe print is blocked (e.g. file:// protocol)
+        const blob = new Blob(['<!DOCTYPE html><html><head><meta charset="UTF-8"><title>QUANTUM VIP</title>' +
+          '<style>*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;}' +
+          '@media print{@page{margin:1.2cm;size:A4;}}</style></head><body>' + bodyHTML +
+          '<scr'+'ipt>window.onload=function(){window.print();}<\/scr'+'ipt></body></html>'],
+          {type:'text/html;charset=utf-8'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'QUANTUM_VIP_' + p.nombre.replace(/\s+/g,'_') + '.html';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+      }
+    }, 600);
+  };
+}
+
+function saveLocal(r){ const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); a.push(r); localStorage.setItem(STORAGE_KEY,JSON.stringify(a)); }
+
+function resetForm(){
+  document.getElementById('mainForm').reset();
+  document.getElementById('mainForm').classList.remove('hidden');
+  document.getElementById('confirmationPanel').classList.remove('visible');
+  document.querySelectorAll('.field-error').forEach(el=>el.classList.remove('field-error'));
+  document.querySelectorAll('.error-msg').forEach(el=>el.style.display='none');
+  document.getElementById('fileZone').classList.remove('has-file');
+  document.getElementById('fileName').textContent='';
+  document.getElementById('customCodeWrap').style.display='none';
+  selectedCurrency='USD'; setCurrency('USD'); handleCortesia(); handlePersoneria(); lastPayload=null;
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(getScriptUrl()||HARDCODED_SCRIPT_URL) document.getElementById('setupOverlay').style.display='none';
+  updateConnectionBanner(); handleCortesia(); handlePersoneria(); setCurrency('USD');
+});
+</script>
+</body>
+</html>
